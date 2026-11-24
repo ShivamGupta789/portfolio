@@ -1,0 +1,187 @@
+/*
+ * Beyond the Scroll — design tokens (single source of truth).
+ *
+ * Layer 1 — primitives: raw palette, type families, scales.
+ * Layer 2 — semantic roles (canvas, fg, accent…) re-mapped per chapter
+ *           via [data-chapter-theme] "colour grades".
+ *
+ * Motion values are mirrored in src/lib/motion-tokens.ts (GSAP/Motion need
+ * numbers). KEEP BOTH FILES IN SYNC.
+ */
+
+@theme {
+  /* ---------- Typography ---------- */
+  --font-display: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-label: 'Manrope Variable', Manrope, ui-sans-serif, system-ui, sans-serif;
+
+  /* Fluid type scale — clamp(min, preferred, max) */
+  --text-caption: clamp(0.6875rem, 0.66rem + 0.12vw, 0.75rem);
+  --text-caption--line-height: 1.4;
+  --text-caption--letter-spacing: 0.18em;
+
+  --text-body: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+  --text-body--line-height: 1.65;
+
+  --text-lead: clamp(1.125rem, 1.04rem + 0.4vw, 1.375rem);
+  --text-lead--line-height: 1.55;
+
+  --text-h3: clamp(1.5rem, 1.3rem + 0.9vw, 2.125rem);
+  --text-h3--line-height: 1.15;
+
+  --text-h2: clamp(2rem, 1.6rem + 1.8vw, 3.25rem);
+  --text-h2--line-height: 1.05;
+  --text-h2--letter-spacing: -0.01em;
+
+  --text-h1: clamp(2.75rem, 2rem + 3.4vw, 5rem);
+  --text-h1--line-height: 1;
+  --text-h1--letter-spacing: -0.015em;
+
+  --text-display: clamp(3.5rem, 2.2rem + 6vw, 7.5rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.02em;
+
+  --text-display-xl: clamp(4.5rem, 2.4rem + 10vw, 12rem);
+  --text-display-xl--line-height: 0.88;
+  --text-display-xl--letter-spacing: -0.025em;
+
+  /* ---------- Colour primitives ---------- */
+  /* Core brand anchors: obsidian-900 #101010 · ivory-100 #F1EFE9 · gold-400 (champagne) #C5A47E · ash-500 (concrete) #777777 */
+  --color-obsidian-950: #0a0a0a;
+  --color-obsidian-900: #101010;
+  --color-obsidian-800: #171717;
+  --color-obsidian-700: #1f1f1f;
+  --color-obsidian-600: #2b2b2b;
+
+  --color-ivory-50: #f8f7f3;
+  --color-ivory-100: #f1efe9;
+  --color-ivory-200: #e4e0d6;
+  --color-ivory-300: #d3cdbf;
+
+  --color-gold-200: #e6d5bd;
+  --color-gold-300: #d6bd9c;
+  --color-gold-400: #c5a47e;
+  --color-gold-500: #ad8b63;
+  --color-gold-600: #7d6243; /* darkened for ≥4.5:1 on ivory */
+
+  --color-ash-300: #b4b4b4;
+  --color-ash-400: #949494;
+  --color-ash-500: #777777;
+  --color-ash-600: #555555;
+  --color-ash-700: #333333;
+
+  /* ---------- Semantic roles (default grade: noir) ---------- */
+  --color-canvas: var(--color-obsidian-900);
+  --color-surface: var(--color-obsidian-800);
+  --color-fg: var(--color-ivory-100);
+  --color-fg-muted: var(--color-ash-400);
+  --color-accent: var(--color-gold-400);
+  --color-line: rgb(245 240 230 / 0.1);
+  --color-overlay: rgb(6 6 8 / 0.85);
+
+  /* ---------- Spacing & layout ---------- */
+  --spacing-gutter: clamp(1rem, 4vw, 3rem);
+  --spacing-section: clamp(6rem, 15vh, 12rem);
+  --container-story: 90rem;
+  --container-prose: 40rem;
+
+  /* ---------- Breakpoints (Tailwind defaults + xs) ---------- */
+  --breakpoint-xs: 23.4375rem; /* 375px */
+
+  /* ---------- Easing ---------- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-cinematic: cubic-bezier(0.65, 0, 0.15, 1);
+}
+
+/* Non-utility tokens: durations, stagger, z-layers, chrome sizes. */
+:root {
+  --duration-instant: 100ms;
+  --duration-fast: 200ms;
+  --duration-base: 400ms;
+  --duration-slow: 800ms;
+  --duration-cinematic: 1400ms;
+
+  --stagger-tight: 30ms;
+  --stagger-base: 80ms;
+  --stagger-loose: 150ms;
+
+  --z-base: 0;
+  --z-content: 10;
+  --z-overlay: 20; /* grain / vignette */
+  --z-nav: 30;
+  --z-transition: 40;
+  --z-cursor: 50;
+  --z-modal: 60;
+
+  --chrome-height: 4.5rem;
+}
+
+/* ---------- Chapter colour grades ----------
+ * Applied on each <Chapter> section (local colours) and on <html>
+ * (fixed chrome follows the active chapter).
+ */
+[data-chapter-theme='noir'] {
+  --color-canvas: var(--color-obsidian-900);
+  --color-surface: var(--color-obsidian-800);
+  --color-fg: var(--color-ivory-100);
+  --color-fg-muted: var(--color-ash-400);
+  --color-accent: var(--color-gold-400);
+  --color-line: rgb(245 240 230 / 0.1);
+}
+
+[data-chapter-theme='ember'] {
+  --color-canvas: #0d0a07;
+  --color-surface: #18130e;
+  --color-fg: #f6eee0;
+  --color-fg-muted: #9c9285;
+  --color-accent: var(--color-gold-300);
+  --color-line: rgb(246 238 224 / 0.1);
+}
+
+[data-chapter-theme='steel'] {
+  --color-canvas: #0a0b0d;
+  --color-surface: #15171b;
+  --color-fg: #ecebe7;
+  --color-fg-muted: var(--color-ash-400);
+  --color-accent: var(--color-gold-200);
+  --color-line: rgb(236 235 231 / 0.09);
+}
+
+[data-chapter-theme='gilded'] {
+  --color-canvas: #0c0a06;
+  --color-surface: #1b170e;
+  --color-fg: var(--color-ivory-50);
+  --color-fg-muted: #a39a86;
+  --color-accent: var(--color-gold-300);
+  --color-line: rgb(227 203 148 / 0.16);
+}
+
+[data-chapter-theme='sepia'] {
+  --color-canvas: #120e0a;
+  --color-surface: #1f1912;
+  --color-fg: var(--color-ivory-200);
+  --color-fg-muted: #9a8c78;
+  --color-accent: var(--color-gold-400);
+  --color-line: rgb(233 225 208 / 0.12);
+}
+
+/* The one light chapter — an "intermission" on warm ivory paper. */
+[data-chapter-theme='ivory'] {
+  --color-canvas: var(--color-ivory-100);
+  --color-surface: var(--color-ivory-200);
+  --color-fg: var(--color-obsidian-900);
+  --color-fg-muted: var(--color-ash-600);
+  --color-accent: var(--color-gold-600);
+  --color-line: rgb(11 11 14 / 0.12);
+  --color-overlay: rgb(245 240 230 / 0.9);
+}
+
+[data-chapter-theme='dawn'] {
+  --color-canvas: var(--color-obsidian-800);
+  --color-surface: var(--color-obsidian-600);
+  --color-fg: var(--color-ivory-50);
+  --color-fg-muted: var(--color-ash-300);
+  --color-accent: var(--color-gold-200);
+  --color-line: rgb(252 250 245 / 0.1);
+}

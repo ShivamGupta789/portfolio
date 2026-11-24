@@ -1,0 +1,98 @@
+@layer base {
+  html {
+    background-color: var(--color-obsidian-900);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100svh;
+    background-color: var(--color-obsidian-900);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--color-gold-400);
+    color: var(--color-obsidian-900);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* When the user (or OS) asks for reduced motion, kill CSS-level motion too. */
+  [data-motion='reduced'] *,
+  [data-motion='reduced'] *::before,
+  [data-motion='reduced'] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  /* Static film grain: a single tiled SVG noise texture — never regenerated per frame. */
+  .film-grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+  }
+
+  .film-vignette {
+    background: radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 0.45) 100%);
+  }
+
+  /* Opening: idle "breathing" ring around the point of light (CSS-owned element). */
+  .opening-breathe {
+    animation: opening-breathe 4.2s var(--ease-in-out-quart) infinite;
+  }
+  /* Opening: gentle downward nudge on "The story begins ↓" — no bounce/elastic. */
+  .opening-nudge {
+    animation: opening-nudge 2.4s var(--ease-in-out-quart) infinite;
+  }
+}
+
+@keyframes opening-breathe {
+  0%,
+  100% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.6);
+    opacity: 1;
+  }
+}
+
+@keyframes opening-nudge {
+  0%,
+  100% {
+    transform: translateY(-2px);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(4px);
+    opacity: 1;
+  }
+}
+
+@layer utilities {
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .px-safe {
+    padding-left: max(var(--spacing-gutter), env(safe-area-inset-left));
+    padding-right: max(var(--spacing-gutter), env(safe-area-inset-right));
+  }
+}
