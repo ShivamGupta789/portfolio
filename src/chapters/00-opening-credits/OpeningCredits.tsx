@@ -7,6 +7,7 @@ import { useScroll } from '@/hooks/useScroll'
 import { useStory } from '@/hooks/useStory'
 import { useGSAP } from '@/lib/gsap'
 import type { ChapterProps } from '@/types/chapter'
+import { Constellation } from './Constellation'
 import { opening } from './opening.content'
 import { playOpeningIntro } from './opening.intro'
 import { buildOpeningTimeline } from './opening.timeline'
@@ -121,6 +122,10 @@ export default function OpeningCredits({ chapter }: ChapterProps) {
               className="invisible absolute top-1/2 left-1/2 size-[70vmax] -translate-x-1/2 -translate-y-1/2 rounded-full"
               style={{ background: 'radial-gradient(circle, rgb(197 164 126 / 0.07) 0%, transparent 60%)' }}
             />
+            {/* Scene 01–02: the SG constellation (fades out as the story moves on). */}
+            <div data-o="constellation" className="absolute inset-0">
+              <Constellation stageRef={stageRef} interactive={!isTouch} />
+            </div>
           </div>
         )}
 

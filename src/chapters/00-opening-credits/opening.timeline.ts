@@ -47,6 +47,8 @@ export function buildOpeningTimeline({ scope, isDesktop }: BuildOptions) {
   // ── Scene 02 → 03: the spark recedes, the hint leaves ─────────────────────
   tl.addLabel('interaction', 0)
   tl.to(one('hint'), { autoAlpha: 0, y: -16, duration: 0.4 }, 0)
+  // The SG constellation dissolves as the name arrives.
+  tl.to(one('constellation'), { autoAlpha: 0, duration: 0.5, ease: EASE.linear }, 0)
   tl.to(one('point'), { scale: 0.35, y: () => -window.innerHeight * 0.34, duration: 1, ease: EASE.inOutQuart }, 0)
 
   // ── Scene 03: identity ────────────────────────────────────────────────────
