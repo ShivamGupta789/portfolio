@@ -14,6 +14,7 @@ import OpeningCredits from './00-opening-credits/OpeningCredits'
 const Placeholder = lazy(() => import('./_placeholder/PlaceholderChapter'))
 const TheProtagonist = lazy(() => import('./01-the-protagonist/TheProtagonist'))
 const TheToolkit = lazy(() => import('./02-the-toolkit/TheToolkit'))
+const TheCreations = lazy(() => import('./03-the-creations/TheCreations'))
 
 export const chapters: readonly ChapterDefinition[] = [
   {
@@ -52,7 +53,7 @@ export const chapters: readonly ChapterDefinition[] = [
     logline: 'Work, shown frame by frame.',
     theme: 'gilded',
     transition: 'curtain',
-    component: Placeholder,
+    component: TheCreations,
   },
   {
     id: 'the-journey',
