@@ -32,7 +32,7 @@ export function ProgressRail() {
     <div
       ref={ref}
       className={cn(
-        'text-fg transition-[color,opacity,visibility] duration-(--duration-slow)',
+        'chrome-rail text-fg transition-[color,opacity,visibility] duration-(--duration-slow)',
         activeIndex === 0 && 'invisible opacity-0',
       )}
     >

@@ -60,6 +60,16 @@
   }
 }
 
+/* Chrome tone (see lib/chrome-tone.ts): fixed chrome over a light <Surface>. */
+html[data-chrome-top='light'] .chrome-top,
+html[data-chrome-rail='light'] .chrome-rail {
+  --color-canvas: var(--color-ivory-100);
+  --color-fg: var(--color-obsidian-900);
+  --color-fg-muted: var(--color-ash-600);
+  --color-accent: var(--color-gold-600);
+  --color-line: rgb(16 16 16 / 0.16);
+}
+
 @keyframes opening-breathe {
   0%,
   100% {

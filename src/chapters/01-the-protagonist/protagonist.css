@@ -1,0 +1,31 @@
+/* Chapter 01 — styles that don't map to utilities. Loaded with the lazy chapter chunk. */
+
+/* Atmospheric motes: CSS-owned drift (no JS per frame). */
+.protagonist-mote {
+  animation: protagonist-drift var(--mote-duration, 20s) var(--ease-in-out-quart) var(--mote-delay, 0s) infinite alternate;
+}
+
+@keyframes protagonist-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+    opacity: var(--mote-opacity, 0.3);
+  }
+  to {
+    transform: translate3d(var(--mote-dx, 8px), -40px, 0);
+    opacity: calc(var(--mote-opacity, 0.3) * 0.35);
+  }
+}
+
+/* Paper texture for the Writer's ivory side — one static tile. */
+.protagonist-paper {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.28 0 0 0 0 0.2 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  mix-blend-mode: multiply;
+  opacity: 0.35;
+}
+
+/* Outline numerals for the three themes. */
+.protagonist-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-accent);
+}

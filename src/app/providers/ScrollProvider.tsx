@@ -21,7 +21,8 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!smooth) return
 
-    const instance = new Lenis({ autoRaf: false, lerp: 0.1, smoothWheel: true })
+    // lerp 0.075: a longer, softer glide per wheel step (0.1 felt abrupt); touch stays native.
+    const instance = new Lenis({ autoRaf: false, lerp: 0.075, smoothWheel: true })
     instance.on('scroll', ScrollTrigger.update)
     const tick = (time: number) => instance.raf(time * 1000)
     gsap.ticker.add(tick)

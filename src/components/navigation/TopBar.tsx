@@ -28,7 +28,7 @@ export function TopBar({ menuOpen, onOpenMenu, onHome }: TopBarProps) {
   return (
     <header
       className={cn(
-        'pointer-events-none fixed inset-x-0 top-0 z-(--z-nav) pt-safe transition-colors duration-(--duration-slow)',
+        'chrome-top pointer-events-none fixed inset-x-0 top-0 z-(--z-nav) pt-safe transition-colors duration-(--duration-slow)',
         opening ? 'text-ivory-100 mix-blend-difference' : 'text-fg',
       )}
     >

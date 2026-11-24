@@ -12,6 +12,7 @@ import OpeningCredits from './00-opening-credits/OpeningCredits'
  * the rest are placeholders until their stage.
  */
 const Placeholder = lazy(() => import('./_placeholder/PlaceholderChapter'))
+const TheProtagonist = lazy(() => import('./01-the-protagonist/TheProtagonist'))
 
 export const chapters: readonly ChapterDefinition[] = [
   {
@@ -31,7 +32,7 @@ export const chapters: readonly ChapterDefinition[] = [
     theme: 'ember',
     // The opening's final scene fades into this chapter's grade, so a cut is seamless.
     transition: 'cut',
-    component: Placeholder,
+    component: TheProtagonist,
   },
   {
     id: 'the-toolkit',
