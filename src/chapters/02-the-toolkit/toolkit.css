@@ -1,0 +1,86 @@
+/* Chapter 02 — styles that don't map to utilities. Loaded with the lazy chapter chunk. */
+
+/*
+ * Dusk band: Chapter 01 ends on ivory paper; this eases it into the Toolkit's obsidian.
+ * Hand-eased stops so the midtones don't turn muddy grey. Static — works without motion.
+ */
+.toolkit-dusk-light {
+  background: linear-gradient(
+    to bottom,
+    var(--color-ivory-100) 0%,
+    #e9e6df 40%,
+    #d2cec6 75%,
+    #b9b6af 100%
+  );
+}
+.toolkit-dusk-dark {
+  background: linear-gradient(
+    to bottom,
+    #b9b6af 0%,
+    #7c7b78 22%,
+    #3f3f40 48%,
+    #1a1b1d 74%,
+    var(--color-canvas) 100%
+  );
+}
+
+/* Floating motes — CSS-owned drift (no JS per frame); stopped by the reduced-motion rule. */
+.toolkit-mote {
+  animation: toolkit-drift var(--mote-duration, 20s) var(--ease-in-out-quart) var(--mote-delay, 0s) infinite alternate;
+}
+@keyframes toolkit-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+    opacity: var(--mote-opacity, 0.3);
+  }
+  to {
+    transform: translate3d(var(--mote-dx, 8px), -36px, 0);
+    opacity: calc(var(--mote-opacity, 0.3) * 0.3);
+  }
+}
+
+/*
+ * Information pulses: a short bright dash travelling along a path (pathLength="1").
+ * Hidden entirely under reduced motion rather than frozen mid-path.
+ */
+.toolkit-pulse {
+  stroke-dasharray: 0.07 0.93;
+  animation: toolkit-pulse var(--pulse-duration, 3.2s) linear var(--pulse-delay, 0s) infinite;
+}
+@keyframes toolkit-pulse {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+[data-motion='reduced'] .toolkit-pulse {
+  display: none;
+}
+
+/* Faint editorial column grid behind the Languages scene. */
+.toolkit-columns {
+  background-image: linear-gradient(to right, var(--color-line) 1px, transparent 1px);
+  background-size: calc(100% / 6) 100%;
+  mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+}
+
+/* Outline numerals. */
+.toolkit-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-accent);
+}
+
+/* SVG emphasis (state-driven, CSS-owned). GSAP never animates these properties. */
+.toolkit-lit {
+  transition:
+    opacity 0.6s var(--ease-out-expo),
+    stroke 0.6s var(--ease-out-expo),
+    fill 0.6s var(--ease-out-expo);
+}
+
+/* Code and prompt text in the RAG demonstration — the system mono stack (no web font). */
+.toolkit-mono {
+  font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+}

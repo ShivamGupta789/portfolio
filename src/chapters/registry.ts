@@ -13,6 +13,7 @@ import OpeningCredits from './00-opening-credits/OpeningCredits'
  */
 const Placeholder = lazy(() => import('./_placeholder/PlaceholderChapter'))
 const TheProtagonist = lazy(() => import('./01-the-protagonist/TheProtagonist'))
+const TheToolkit = lazy(() => import('./02-the-toolkit/TheToolkit'))
 
 export const chapters: readonly ChapterDefinition[] = [
   {
@@ -40,8 +41,9 @@ export const chapters: readonly ChapterDefinition[] = [
     title: 'The Toolkit',
     logline: 'The instruments of the craft.',
     theme: 'steel',
-    transition: 'wipe',
-    component: Placeholder,
+    // Chapter 01 ends on ivory; the Toolkit opens with its own ivory → obsidian dusk band, so a cut is seamless.
+    transition: 'cut',
+    component: TheToolkit,
   },
   {
     id: 'the-creations',
