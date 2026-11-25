@@ -16,6 +16,7 @@ const TheProtagonist = lazy(() => import('./01-the-protagonist/TheProtagonist'))
 const TheToolkit = lazy(() => import('./02-the-toolkit/TheToolkit'))
 const TheCreations = lazy(() => import('./03-the-creations/TheCreations'))
 const TheJourney = lazy(() => import('./04-the-journey/TheJourney'))
+const BetweenTheLines = lazy(() => import('./05-between-the-lines/BetweenTheLines'))
 
 export const chapters: readonly ChapterDefinition[] = [
   {
@@ -70,9 +71,12 @@ export const chapters: readonly ChapterDefinition[] = [
     number: '05',
     title: 'Between the Lines',
     logline: 'What the résumé leaves out.',
-    theme: 'ivory',
-    transition: 'wipe',
-    component: Placeholder,
+    // Mostly twilight and midnight: a dark grade keeps the fixed chrome light by default;
+    // its own ivory / sunlit sections flip it with <Surface tone="light">.
+    theme: 'noir',
+    // Chapter 04 ends on ivory and this chapter opens on the same ivory page, so a cut is seamless.
+    transition: 'cut',
+    component: BetweenTheLines,
   },
   {
     id: 'the-next-frame',

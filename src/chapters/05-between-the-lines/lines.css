@@ -1,0 +1,66 @@
+/* Chapter 05 — styles that don't map to utilities. Loaded with the lazy chapter chunk. */
+
+/* Verse: Cormorant Garamond, generous leading, a calm measure. */
+.lines-verse {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.7rem);
+  line-height: 1.62;
+  font-weight: 450;
+  letter-spacing: 0.005em;
+  text-wrap: pretty;
+}
+/* Hanging indent: a wrapped line reads as a continuation of the same line. */
+.lines-hang {
+  padding-left: 1.4em;
+  text-indent: -1.4em;
+}
+
+/* Centred stanzas hang only below 1280px (where they are start-aligned). */
+@media (max-width: 1279.98px) {
+  .lines-hang-sm {
+    padding-left: 1.4em;
+    text-indent: -1.4em;
+  }
+}
+
+/* Centred lines that must wrap split evenly — never one orphaned word on its own row. */
+.lines-balance {
+  text-wrap: balance;
+}
+
+/* Contents: the entry's mood bleeds softly into the margin on hover / focus (CSS-owned;
+   decorative only — nothing depends on it, so touch loses nothing). */
+.lines-entry {
+  position: relative;
+  isolation: isolate;
+}
+.lines-entry::before {
+  content: '';
+  position: absolute;
+  inset: -1.5rem -2rem;
+  z-index: -1;
+  background: radial-gradient(ellipse 60% 70% at 18% 50%, var(--bleed), transparent 72%);
+  opacity: 0;
+  transition: opacity 0.9s var(--ease-out-expo);
+}
+@media (hover: hover) {
+  .lines-entry:hover::before {
+    opacity: 0.55;
+  }
+}
+.lines-entry:focus-visible::before {
+  opacity: 0.55;
+}
+
+/* Reading thread: warm gold that reads on both light and dark moods. GSAP owns its
+   transform (the draw); at rest (reduced motion) it is simply complete. */
+.lines-thread {
+  background: linear-gradient(to bottom, transparent, rgb(212 163 115 / 0.7) 6%, rgb(212 163 115 / 0.7) 94%, transparent);
+}
+.lines-pen {
+  background: rgb(222 178 130);
+  box-shadow: 0 0 10px 2px rgb(222 178 130 / 0.55);
+}
+[data-motion='reduced'] .lines-pen {
+  display: none;
+}
