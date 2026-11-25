@@ -1,0 +1,39 @@
+/* Chapter 04 — styles that don't map to utilities. Loaded with the lazy chapter chunk. */
+
+/*
+ * The whole chapter is set in Times New Roman (a system font — no download). The shared
+ * font tokens are re-pointed inside this wrapper only, so every utility (font-display,
+ * font-label, font-sans) resolves to Times here and nowhere else.
+ */
+.journey {
+  --font-display: 'Times New Roman', Times, 'Liberation Serif', Tinos, serif;
+  --font-sans: 'Times New Roman', Times, 'Liberation Serif', Tinos, serif;
+  --font-label: 'Times New Roman', Times, 'Liberation Serif', Tinos, serif;
+  font-family: var(--font-sans);
+}
+
+/* ---------- The darkroom: scene tones develop from sepia-dark toward ivory ---------- */
+/* Each band ends on the colour the next begins with, so the progression is seamless. */
+.journey-tone-1 {
+  background: var(--color-canvas);
+}
+.journey-tone-2 {
+  background: linear-gradient(to bottom, var(--color-canvas), #16110c);
+}
+.journey-tone-3 {
+  background: linear-gradient(to bottom, #16110c, #1b150f);
+}
+.journey-tone-4 {
+  background: linear-gradient(to bottom, #1b150f, #211a12);
+}
+.journey-tone-5 {
+  background: #211a12;
+}
+/* The print emerges: one smootherstep curve from sepia-dark, through warm sepia-gold, to ivory (eased stops, so no
+   visible edge), split in two halves so the fixed chrome flips tone at the midpoint. */
+.journey-develop-dark {
+  background: linear-gradient(to bottom, #211a12 0%, #211a12 12%, #241d14 25%, #2b2319 38%, #372d21 50%, #473b2e 62%, #5b4e3e 75%, #726453 88%, #8a7c6b 100%);
+}
+.journey-develop-light {
+  background: linear-gradient(to bottom, #8a7c6b 0%, #a39585 12%, #b9ae9f 25%, #ccc4b7 38%, #dcd6cc 50%, #e7e3db 62%, #eeebe4 75%, #f1eee8 88%, #f1efe9 100%);
+}

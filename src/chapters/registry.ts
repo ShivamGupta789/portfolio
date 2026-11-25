@@ -15,6 +15,7 @@ const Placeholder = lazy(() => import('./_placeholder/PlaceholderChapter'))
 const TheProtagonist = lazy(() => import('./01-the-protagonist/TheProtagonist'))
 const TheToolkit = lazy(() => import('./02-the-toolkit/TheToolkit'))
 const TheCreations = lazy(() => import('./03-the-creations/TheCreations'))
+const TheJourney = lazy(() => import('./04-the-journey/TheJourney'))
 
 export const chapters: readonly ChapterDefinition[] = [
   {
@@ -62,7 +63,7 @@ export const chapters: readonly ChapterDefinition[] = [
     logline: 'The road that led here.',
     theme: 'sepia',
     transition: 'fade-through',
-    component: Placeholder,
+    component: TheJourney,
   },
   {
     id: 'between-the-lines',
