@@ -1,5 +1,7 @@
 # Beyond the Scroll — A Story in Motion
 
+**▶ Watch it live: [codeandverse.vercel.app](https://codeandverse.vercel.app)**
+
 A cinematic, interactive developer portfolio told in chapters. Instead of a page of sections, the site plays like a short film: each chapter is a scene with its own colour grade, typography and motion, and scrolling moves the story forward.
 
 > Writing clean code and compelling verse.
