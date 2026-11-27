@@ -1,0 +1,29 @@
+/* Chapter 06 — styles that don't map to utilities. Loaded with the lazy chapter chunk. */
+
+/* Reflection frames: a quiet rest state; CSS owns the hover / focus emphasis. */
+.nf-frame {
+  transition: border-color 0.6s var(--ease-out-expo), background-color 0.6s var(--ease-out-expo);
+}
+@media (hover: hover) {
+  .nf-frame:hover {
+    border-color: var(--color-accent);
+    background-color: rgb(230 213 189 / 0.05);
+  }
+}
+.nf-frame:focus-visible {
+  border-color: var(--color-accent);
+}
+/* A brief exposure flash (GSAP); invisible at rest. */
+.nf-flare {
+  background: radial-gradient(ellipse at 50% 45%, rgb(240 222 190 / 0.35), transparent 70%);
+  opacity: 0;
+}
+
+/* The final frame: warm dawn light filling an open frame. Resting state = fully lit. */
+.nf-light {
+  background:
+    radial-gradient(ellipse 75% 70% at 50% 46%, #f6ead6 0%, #efdcc0 45%, rgb(222 192 150 / 0.85) 75%, rgb(160 128 92 / 0.35) 100%);
+}
+.nf-edge {
+  background-color: var(--color-accent);
+}

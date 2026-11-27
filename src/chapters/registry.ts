@@ -8,15 +8,14 @@ import OpeningCredits from './00-opening-credits/OpeningCredits'
  * Navigation, the progress rail, theming and transitions all read from here —
  * adding or reordering a chapter never touches navigation code.
  *
- * Built scenes live in their own folder (chapters/00-opening-credits/…);
- * the rest are placeholders until their stage.
+ * Each chapter lives in its own folder (chapters/00-opening-credits/…).
  */
-const Placeholder = lazy(() => import('./_placeholder/PlaceholderChapter'))
 const TheProtagonist = lazy(() => import('./01-the-protagonist/TheProtagonist'))
 const TheToolkit = lazy(() => import('./02-the-toolkit/TheToolkit'))
 const TheCreations = lazy(() => import('./03-the-creations/TheCreations'))
 const TheJourney = lazy(() => import('./04-the-journey/TheJourney'))
 const BetweenTheLines = lazy(() => import('./05-between-the-lines/BetweenTheLines'))
+const TheNextFrame = lazy(() => import('./06-the-next-frame/TheNextFrame'))
 
 export const chapters: readonly ChapterDefinition[] = [
   {
@@ -85,6 +84,6 @@ export const chapters: readonly ChapterDefinition[] = [
     logline: 'Where the story goes next.',
     theme: 'dawn',
     transition: 'curtain',
-    component: Placeholder,
+    component: TheNextFrame,
   },
 ]
