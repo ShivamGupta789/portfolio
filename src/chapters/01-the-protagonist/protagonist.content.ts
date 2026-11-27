@@ -32,7 +32,7 @@ export const protagonist = {
     milestones: [
       {
         kind: 'Professional',
-        period: 'July 2023 – September 2023',
+        period: 'July 2024 – September 2024',
         title: 'Coding Club India',
         detail: 'Data Analytics & Web Developer Intern',
       },

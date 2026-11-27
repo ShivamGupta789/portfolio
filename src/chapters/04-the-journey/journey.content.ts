@@ -43,7 +43,7 @@ export const journey = {
     headline: 'The first step beyond the classroom.',
     organisation: 'Coding Club India',
     role: 'Data Analytics & Web Developer Intern',
-    period: { start: { label: 'July', dateTime: '2023-07' }, end: { label: 'September 2023', dateTime: '2023-09' } },
+    period: { start: { label: 'July', dateTime: '2024-07' }, end: { label: 'September 2024', dateTime: '2024-09' } },
     responsibilitiesLabel: 'Responsibilities',
     responsibilities: [
       { title: 'Interfaces', text: 'Developed responsive interfaces using HTML, CSS, JavaScript, and Bootstrap.' },
